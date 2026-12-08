@@ -3,6 +3,22 @@
 All notable changes to gose are documented in this file. For the full commit-level history see
 [GitHub Releases](https://github.com/eclipse-keypont/gose/releases).
 
+## Unreleased
+
+### Fixed
+
+- The module builds on 32-bit targets (`linux/386`, `linux/arm`). The minimum
+  `pkcs11-go` is now
+  [`v1.4.2`](https://github.com/eclipse-keypont/pkcs11-go/releases/tag/v1.4.2),
+  which fixed four `CK_ULONG`-to-`size_t` conversions in the binding's cgo shim
+  that fail to compile under ILP32 only (`pkcs11-go#58`). gose has no cgo of its
+  own; it inherited the break through crypto11.
+
+### Changed
+
+- CI builds `linux/386` and `linux/arm` (armv7) in addition to amd64, so the
+  layer underneath this module cannot regress to amd64-only again.
+
 ## v1.0.0 — first stable release: pkcs11-go, crypto11/v2 and a hardened JOSE core
 
 gose has been on `v0.x` since its start, with no stability contract. v1.0.0 is its first stable
