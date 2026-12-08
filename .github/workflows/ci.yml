@@ -107,3 +107,63 @@ jobs:
         env:
           PKCS11_PIN: '1234'
         run: go test -count=1 -race -v ./hsm/...
+
+  # ILP32 coverage. gose itself is pure Go, but it compiles crypto11, which
+  # compiles pkcs11-go/cryptoki, and that layer is cgo over the PKCS #11
+  # headers: cgo exposes CK_ULONG and size_t as distinct Go types of the same
+  # width, so passing one where the C side wants the other is a compile error on
+  # 386/arm and a silent no-op under LP64. An amd64-only matrix cannot see it —
+  # that is pkcs11-go #58, found by a Debian distributor and fixed in v1.4.2.
+  #
+  # Only the two 32-bit targets are covered here: they are where that class of
+  # bug bites, and 64-bit targets add little for a module with no cgo of its own.
+  # vet and build only — running the suite would need a PKCS #11 module, and
+  # -race, which the amd64 job uses, is unsupported on linux/386.
+  cross-arch:
+    name: Build (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    # A cross-compile failure is only interesting if amd64 is healthy.
+    needs: build-test
+    env:
+      GOTOOLCHAIN: local
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux/386
+            goarch: '386'
+            cc: 'gcc -m32'
+            apt: 'gcc-multilib libc6-dev-i386 libc6:i386'
+          - name: linux/arm (armv7)
+            goarch: 'arm'
+            goarm: '7'
+            cc: 'arm-linux-gnueabihf-gcc'
+            apt: 'gcc-arm-linux-gnueabihf libc6-dev-armhf-cross'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      # Each entry lists its libc6-dev-*-cross package explicitly: the
+      # gcc-*-linux-gnu packages only Recommend it, and --no-install-recommends
+      # would leave the cross compiler without a target glibc, so it falls back
+      # to the host's /usr/include and dies on bits/wordsize.h.
+      - name: Install cross C toolchain
+        run: sudo apt-get install -y --no-install-recommends ${{ matrix.apt }}
+
+      - name: go vet & build
+        env:
+          CGO_ENABLED: '1' # defaults to 0 when GOARCH differs from the host;
+                           # without it the cgo import silently builds cgo-off
+                           # and fails with "undefined: MechanismParams"
+          GOARCH: ${{ matrix.goarch }}
+          GOARM: ${{ matrix.goarm }}
+          CC: ${{ matrix.cc }}
+        run: |
+          go vet ./...
+          go build ./...
