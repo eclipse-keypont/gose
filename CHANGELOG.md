@@ -22,6 +22,14 @@ All notable changes to gose are documented in this file. For the full commit-lev
   [`v1.4.2`](https://github.com/eclipse-keypont/pkcs11-go/releases/tag/v1.4.2) and
   builds on the same 32-bit targets. `go.mod` requires both modules directly, so a
   single `go get` of gose resolves the fixed binding.
+- The `toolchain` directive is gone from `go.mod`. The toolchain is pinned by
+  [`.go-version`](.go-version) — go1.27.4 — for local builds and for the CI jobs
+  that need one version, and CI runs the suite on a Go matrix: the `go` directive's
+  minimum (`1.25`), oldstable and stable, each with `GOTOOLCHAIN=local` so a matrix
+  entry cannot quietly build with another version.
+- The vulnerability gate is clean again. It resolves its toolchain from
+  `.go-version`, and go1.27.4 carries the `net/http` fix for GO-2026-6859 that
+  1.27.3 did not.
 
 ## v1.0.0 — first stable release: pkcs11-go, crypto11/v2 and a hardened JOSE core
 
