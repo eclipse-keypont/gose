@@ -2,11 +2,9 @@ module github.com/eclipse-keypont/gose
 
 go 1.25.0
 
-toolchain go1.27.3
-
 require (
-	github.com/eclipse-keypont/crypto11/v2 v2.0.0
-	github.com/eclipse-keypont/pkcs11-go v1.4.0
+	github.com/eclipse-keypont/crypto11/v2 v2.0.2
+	github.com/eclipse-keypont/pkcs11-go v1.4.2
 	github.com/google/uuid v1.6.0
 	github.com/stretchr/testify v1.12.1
 )

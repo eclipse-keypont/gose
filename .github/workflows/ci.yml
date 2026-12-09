@@ -13,8 +13,19 @@ permissions:
 
 jobs:
   build-test:
-    name: Build & test
+    name: Build & test (Go ${{ matrix.go }})
     runs-on: ubuntu-latest
+    # GOTOOLCHAIN=local stops the go command from swapping in another toolchain
+    # on its own; without it every matrix entry would build with the same
+    # version and the matrix would test one Go three times.
+    env:
+      GOTOOLCHAIN: local
+    strategy:
+      fail-fast: false
+      matrix:
+        # Oldest supported (must match the `go` directive in go.mod), previous
+        # stable, current stable.
+        go: ['1.25', 'oldstable', 'stable']
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -22,7 +33,8 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: go.mod
+          go-version: ${{ matrix.go }}
+          check-latest: true
           cache: true
 
       - name: go vet
@@ -35,6 +47,8 @@ jobs:
         run: go test -gcflags=-l -short -race -coverprofile=coverage.out ./...
 
       - name: Upload coverage artifact
+        # One artifact name, so upload from a single matrix entry.
+        if: matrix.go == 'stable'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage
@@ -53,7 +67,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: go.mod
+          go-version-file: .go-version
           cache: true
 
       # Builds SoftHSMv2 main with ML-KEM/ML-DSA against the runner's OpenSSL
@@ -92,7 +106,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: go.mod
+          go-version-file: .go-version
           cache: true
 
       # Builds SoftHSMv3 (pqctoday-hsm) with ML-KEM/ML-DSA against the container's
@@ -107,3 +121,72 @@ jobs:
         env:
           PKCS11_PIN: '1234'
         run: go test -count=1 -race -v ./hsm/...
+
+  # ILP32 coverage. gose itself is pure Go, but it compiles crypto11, which
+  # compiles pkcs11-go/cryptoki, and that layer is cgo over the PKCS #11
+  # headers: cgo exposes CK_ULONG and size_t as distinct Go types of the same
+  # width, so passing one where the C side wants the other is a compile error on
+  # 386/arm and a silent no-op under LP64. An amd64-only matrix cannot see it —
+  # that is pkcs11-go #58, found by a Debian distributor and fixed in v1.4.2.
+  #
+  # Only the two 32-bit targets are covered here: they are where that class of
+  # bug bites, and 64-bit targets add little for a module with no cgo of its own.
+  # vet and build only — running the suite would need a PKCS #11 module, and
+  # -race, which the amd64 job uses, is unsupported on linux/386.
+  cross-arch:
+    name: Build (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    # A cross-compile failure is only interesting if amd64 is healthy.
+    needs: build-test
+    env:
+      GOTOOLCHAIN: local
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux/386
+            goarch: '386'
+            cc: 'gcc -m32'
+            apt: 'gcc-multilib libc6-dev-i386 libc6:i386'
+            i386: true
+          - name: linux/arm (armv7)
+            goarch: 'arm'
+            goarm: '7'
+            cc: 'arm-linux-gnueabihf-gcc'
+            apt: 'gcc-arm-linux-gnueabihf libc6-dev-armhf-cross'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: .go-version
+          cache: true
+
+      # libc6:i386 is a foreign architecture: apt cannot resolve it until i386
+      # is enabled and the package lists are refreshed.
+      - name: Enable i386 packages
+        if: matrix.i386
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+
+      # Each entry lists its libc6-dev-*-cross package explicitly: the
+      # gcc-*-linux-gnu packages only Recommend it, and --no-install-recommends
+      # would leave the cross compiler without a target glibc, so it falls back
+      # to the host's /usr/include and dies on bits/wordsize.h.
+      - name: Install cross C toolchain
+        run: sudo apt-get install -y --no-install-recommends ${{ matrix.apt }}
+
+      - name: go vet & build
+        env:
+          CGO_ENABLED: '1' # defaults to 0 when GOARCH differs from the host;
+                           # without it the cgo import silently builds cgo-off
+                           # and fails with "undefined: MechanismParams"
+          GOARCH: ${{ matrix.goarch }}
+          GOARM: ${{ matrix.goarm }}
+          CC: ${{ matrix.cc }}
+        run: |
+          go vet ./...
+          go build ./...

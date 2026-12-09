@@ -3,6 +3,34 @@
 All notable changes to gose are documented in this file. For the full commit-level history see
 [GitHub Releases](https://github.com/eclipse-keypont/gose/releases).
 
+## Unreleased
+
+### Fixed
+
+- The module builds on 32-bit targets (`linux/386`, `linux/arm`). The minimum
+  `pkcs11-go` is now
+  [`v1.4.2`](https://github.com/eclipse-keypont/pkcs11-go/releases/tag/v1.4.2),
+  which fixed four `CK_ULONG`-to-`size_t` conversions in the binding's cgo shim
+  that fail to compile under ILP32 only (`pkcs11-go#58`). gose has no cgo of its
+  own; it inherited the break through crypto11.
+
+### Changed
+
+- CI builds `linux/386` and `linux/arm` (armv7) in addition to amd64, so the
+  layer underneath this module cannot regress to amd64-only again.
+- `crypto11/v2` moved to `v2.0.2`, which raises its own minimum `pkcs11-go` to
+  [`v1.4.2`](https://github.com/eclipse-keypont/pkcs11-go/releases/tag/v1.4.2) and
+  builds on the same 32-bit targets. `go.mod` requires both modules directly, so a
+  single `go get` of gose resolves the fixed binding.
+- The `toolchain` directive is gone from `go.mod`. The toolchain is pinned by
+  [`.go-version`](.go-version) — go1.27.4 — for local builds and for the CI jobs
+  that need one version, and CI runs the suite on a Go matrix: the `go` directive's
+  minimum (`1.25`), oldstable and stable, each with `GOTOOLCHAIN=local` so a matrix
+  entry cannot quietly build with another version.
+- The vulnerability gate is clean again. It resolves its toolchain from
+  `.go-version`, and go1.27.4 carries the `net/http` fix for GO-2026-6859 that
+  1.27.3 did not.
+
 ## v1.0.0 — first stable release: pkcs11-go, crypto11/v2 and a hardened JOSE core
 
 gose has been on `v0.x` since its start, with no stability contract. v1.0.0 is its first stable
