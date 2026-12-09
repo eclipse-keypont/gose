@@ -134,6 +134,7 @@ jobs:
             goarch: '386'
             cc: 'gcc -m32'
             apt: 'gcc-multilib libc6-dev-i386 libc6:i386'
+            i386: true
           - name: linux/arm (armv7)
             goarch: 'arm'
             goarm: '7'
@@ -148,6 +149,14 @@ jobs:
         with:
           go-version-file: go.mod
           cache: true
+
+      # libc6:i386 is a foreign architecture: apt cannot resolve it until i386
+      # is enabled and the package lists are refreshed.
+      - name: Enable i386 packages
+        if: matrix.i386
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
 
       # Each entry lists its libc6-dev-*-cross package explicitly: the
       # gcc-*-linux-gnu packages only Recommend it, and --no-install-recommends
