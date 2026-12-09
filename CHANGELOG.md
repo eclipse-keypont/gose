@@ -18,6 +18,10 @@ All notable changes to gose are documented in this file. For the full commit-lev
 
 - CI builds `linux/386` and `linux/arm` (armv7) in addition to amd64, so the
   layer underneath this module cannot regress to amd64-only again.
+- `crypto11/v2` moved to `v2.0.2`, which raises its own minimum `pkcs11-go` to
+  [`v1.4.2`](https://github.com/eclipse-keypont/pkcs11-go/releases/tag/v1.4.2) and
+  builds on the same 32-bit targets. `go.mod` requires both modules directly, so a
+  single `go get` of gose resolves the fixed binding.
 
 ## v1.0.0 — first stable release: pkcs11-go, crypto11/v2 and a hardened JOSE core
 
