@@ -16,6 +16,15 @@ All notable changes to gose are documented in this file. For the full commit-lev
 
 ### Changed
 
+- The build and test toolchain moved from go1.27.4 to go1.27.5. go1.27.5 is a
+  security release that fixes four standard-library vulnerabilities `govulncheck`
+  reports on go1.27.4 through gose's reachable code: `GO-2026-7038` (excessive
+  memory consumption from unused JSON errors in `encoding/json`), `GO-2026-7049`
+  and `GO-2026-7051` (connection pooling and IDNA handling in `net/http`), and
+  `GO-2026-7052` (excessive CPU usage forwarding trailers in `net/http`'s reverse
+  proxy).
+- `NOTICE.md` was regenerated. It still named `crypto11/v2 v2.0.0-rc10` and
+  `pkcs11-go v1.2.0`, left behind by the dependency bumps above.
 - CI builds `linux/386` and `linux/arm` (armv7) in addition to amd64, so the
   layer underneath this module cannot regress to amd64-only again.
 - `crypto11/v2` moved to `v2.0.2`, which raises its own minimum `pkcs11-go` to
@@ -23,7 +32,7 @@ All notable changes to gose are documented in this file. For the full commit-lev
   builds on the same 32-bit targets. `go.mod` requires both modules directly, so a
   single `go get` of gose resolves the fixed binding.
 - The `toolchain` directive is gone from `go.mod`. The toolchain is pinned by
-  [`.go-version`](.go-version) — go1.27.4 — for local builds and for the CI jobs
+  [`.go-version`](.go-version) — go1.27.5 — for local builds and for the CI jobs
   that need one version, and CI runs the suite on a Go matrix: the `go` directive's
   minimum (`1.25`), oldstable and stable, each with `GOTOOLCHAIN=local` so a matrix
   entry cannot quietly build with another version.
