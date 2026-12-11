@@ -9,10 +9,10 @@ All notable changes to gose are documented in this file. For the full commit-lev
 
 - The module builds on 32-bit targets (`linux/386`, `linux/arm`). The minimum
   `pkcs11-go` is now
-  [`v1.4.2`](https://github.com/eclipse-keypont/pkcs11-go/releases/tag/v1.4.2),
-  which fixed four `CK_ULONG`-to-`size_t` conversions in the binding's cgo shim
-  that fail to compile under ILP32 only (`pkcs11-go#58`). gose has no cgo of its
-  own; it inherited the break through crypto11.
+  [`v1.6.2`](https://github.com/eclipse-keypont/pkcs11-go/releases/tag/v1.6.2).
+  The `v1.4.2` patch in that line fixed four `CK_ULONG`-to-`size_t` conversions in
+  the binding's cgo shim that fail to compile under ILP32 only (`pkcs11-go#58`).
+  gose has no cgo of its own; it inherited the break through crypto11.
 
 ### Changed
 
@@ -27,10 +27,13 @@ All notable changes to gose are documented in this file. For the full commit-lev
   `pkcs11-go v1.2.0`, left behind by the dependency bumps above.
 - CI builds `linux/386` and `linux/arm` (armv7) in addition to amd64, so the
   layer underneath this module cannot regress to amd64-only again.
-- `crypto11/v2` moved to `v2.0.2`, which raises its own minimum `pkcs11-go` to
-  [`v1.4.2`](https://github.com/eclipse-keypont/pkcs11-go/releases/tag/v1.4.2) and
-  builds on the same 32-bit targets. `go.mod` requires both modules directly, so a
-  single `go get` of gose resolves the fixed binding.
+- `crypto11/v2` moved to `v2.0.3`, which raises its own minimum `pkcs11-go`
+  to [`v1.6.2`](https://github.com/eclipse-keypont/pkcs11-go/releases/tag/v1.6.2),
+  the version `go.mod` now names, so the stack resolves one binding. No public
+  API changed: the release adds REUSE 3.3 headers and `LICENSES/`, folds the
+  local checks into `make precommit`, and adds a Debian repack check.
+  `internal/pool` stays Apache-2.0 and the module stays MIT. `go.mod` requires
+  both modules directly, so a single `go get` of gose resolves the fixed binding.
 - The `toolchain` directive is gone from `go.mod`. The toolchain is pinned by
   [`.go-version`](.go-version) — go1.27.5 — for local builds and for the CI jobs
   that need one version, and CI runs the suite on a Go matrix: the `go` directive's
