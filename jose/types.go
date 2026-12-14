@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Thales Group and the gose Contributors
+// SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeyPont project
 // SPDX-License-Identifier: MIT
 
 // Package jose implements the data types for JWK, JWS, and JWE as defined by RFC 7515-7517.

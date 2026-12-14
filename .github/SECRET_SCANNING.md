@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the gose Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeyPont project
+SPDX-License-Identifier: MIT
+-->
+
 # Secret scanning
 
 This repository uses **GitHub native secret scanning** instead of an in-CI

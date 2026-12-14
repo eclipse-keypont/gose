@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the gose Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeyPont project
+SPDX-License-Identifier: MIT
+-->
+
 # Cryptography Bill Of Material
 
 This folder contains a sample of Cryptography Bill Of Material (CBOM) file. For now, the CBOM is

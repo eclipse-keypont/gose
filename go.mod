@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Thales Group and the gose Contributors
+// SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeyPont project
+// SPDX-License-Identifier: MIT
+
 module github.com/eclipse-keypont/gose
 
 go 1.25.0

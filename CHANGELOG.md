@@ -1,7 +1,36 @@
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the gose Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeyPont project
+SPDX-License-Identifier: MIT
+-->
+
 # Changelog
 
 All notable changes to gose are documented in this file. For the full commit-level history see
 [GitHub Releases](https://github.com/eclipse-keypont/gose/releases).
+
+## Unreleased
+
+### Added
+
+- **REUSE compliance.** Every file now declares its copyright holder and licence with
+  `SPDX-FileCopyrightText`/`SPDX-License-Identifier` tags; the licence text is in `LICENSES/MIT.txt`,
+  and the files that cannot carry a comment — `go.sum`, `.go-version`, `config.json`, the two CBOM
+  assets — are declared in `REUSE.toml`. `make reuse` lints it locally and a new REUSE workflow runs
+  it, and the `NOTICE.md` drift check, on every push. 21 files gained a header, including `.github/`,
+  where the templates carry YAML front matter and the header goes below it.
+- `scripts/check-notices.sh` and `make check-notices`: `NOTICE.md` can no longer drift from the
+  module graph. `make notices` still regenerates it, but `go-licenses` cannot run on go1.27.4 or
+  later — it treats the standard library's `weak` package as fatal — so the check uses only the go
+  command and works on the toolchain this repository pins.
+
+### Changed
+
+- `LICENSE` gained a second holder line, `Copyright (c) 2026 Contributors to the Eclipse KeyPont
+  project`, and every file that already named Thales Group now carries the Eclipse KeyPont line as
+  well. gose spans two eras — work Thales Group wrote before contributing the project to the Eclipse
+  Foundation, and work since — and both are real holders. `README.md` gained a Licence section
+  stating that (eclipse-keypont/pkcs11-go#80).
 
 ## v1.0.0 — first stable release: pkcs11-go, crypto11/v2 and a hardened JOSE core
 
