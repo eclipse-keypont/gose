@@ -15,7 +15,7 @@ All notable changes to gose are documented in this file. For the full commit-lev
 
 - **REUSE compliance.** Every file now declares its copyright holder and licence with
   `SPDX-FileCopyrightText`/`SPDX-License-Identifier` tags; the licence text is in `LICENSES/MIT.txt`,
-  and the files that cannot carry a comment — `go.sum`, `.go-version`, `softhsmv2.config.json`, the two CBOM
+  and the files that cannot carry a comment — `go.sum`, `.go-version` and the two CBOM
   assets — are declared in `REUSE.toml`, as is `go-licenses.tpl`, whose SPDX block is template body
   emitted into `NOTICE.md` rather than a header of its own. `make reuse` lints it locally and a new
   REUSE workflow runs it, and the `NOTICE.md` drift check, on every push. 21 files gained a header,
@@ -33,8 +33,6 @@ All notable changes to gose are documented in this file. For the full commit-lev
   well. gose spans two eras — work Thales Group wrote before contributing the project to the Eclipse
   Foundation, and work since — and both are real holders. `README.md` gained a Licence section
   stating that (eclipse-keypont/pkcs11-go#80).
-- The sample configuration `config.json` is now `softhsmv2.config.json`: it is a crypto11
-  configuration for a SoftHSMv2 test token, and the name now says so.
 
 ### Fixed
 
