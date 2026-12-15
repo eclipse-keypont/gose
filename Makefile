@@ -96,7 +96,7 @@ gosec:
 # Every file declares its copyright holder and SPDX licence under the FSFE REUSE
 # specification v3.3 (https://reuse.software) — the same check as the CI REUSE
 # workflow. The licence text lives in LICENSES/, and the files that cannot carry
-# a comment header (go.sum, .go-version, config.json and the two CBOM assets) are
+# a comment header (go.sum, .go-version, softhsmv2.config.json and the two CBOM assets) are
 # declared in REUSE.toml.
 #
 # Install the linter:

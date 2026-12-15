@@ -30,13 +30,13 @@ SPDX-License-Identifier = "MIT"
 SPDX-FileComment = "Pinned Go toolchain, read by the go command and by setup-go; a bare version string, with no comment syntax."
 
 [[annotations]]
-path = ["config.json"]
+path = ["softhsmv2.config.json"]
 SPDX-FileCopyrightText = [
   "2026 Thales Group and the gose Contributors",
   "2026 Contributors to the Eclipse KeyPont project",
 ]
 SPDX-License-Identifier = "MIT"
-SPDX-FileComment = "Sample SoftHSMv2 configuration; JSON has no comment syntax, and the file must stay parseable so it can be copied as-is."
+SPDX-FileComment = "Sample crypto11 configuration for a SoftHSMv2 test token — module path, token label and PIN; JSON has no comment syntax, and the file must stay parseable so it can be copied as-is."
 
 [[annotations]]
 path = ["assets/cbom/cbom.cyclonedx.json"]
