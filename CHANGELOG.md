@@ -16,9 +16,10 @@ All notable changes to gose are documented in this file. For the full commit-lev
 - **REUSE compliance.** Every file now declares its copyright holder and licence with
   `SPDX-FileCopyrightText`/`SPDX-License-Identifier` tags; the licence text is in `LICENSES/MIT.txt`,
   and the files that cannot carry a comment — `go.sum`, `.go-version`, `config.json`, the two CBOM
-  assets — are declared in `REUSE.toml`. `make reuse` lints it locally and a new REUSE workflow runs
-  it, and the `NOTICE.md` drift check, on every push. 21 files gained a header, including `.github/`,
-  where the templates carry YAML front matter and the header goes below it.
+  assets — are declared in `REUSE.toml`, as is `go-licenses.tpl`, whose SPDX block is template body
+  emitted into `NOTICE.md` rather than a header of its own. `make reuse` lints it locally and a new
+  REUSE workflow runs it, and the `NOTICE.md` drift check, on every push. 21 files gained a header,
+  including `.github/`, where the templates carry YAML front matter and the header goes below it.
 - `scripts/check-notices.sh` and `make check-notices`: `NOTICE.md` can no longer drift from the
   module graph. `make notices` still regenerates it, but the released `go-licenses` (v1.6.0, what `@latest`
   installs) fails when the package graph reaches the standard library's `weak` package
