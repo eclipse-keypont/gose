@@ -113,10 +113,11 @@ reuse:
 	}
 	$(REUSE) lint
 
-# NOTICE.md drift, without go-licenses: that tool cannot run on go1.27.4 or later
-# (it treats the standard library's `weak` package as fatal), so `make notices`
-# needs an older toolchain while this check needs nothing but the go command. The
-# CI REUSE workflow runs it.
+# NOTICE.md drift, without go-licenses: the released tool (v1.6.0, what `@latest`
+# installs) fails when the package graph reaches the standard library's `weak`
+# package (google/go-licenses#128), so `make notices` needs a build carrying that
+# fix while this check needs nothing but the go command. The CI REUSE workflow
+# runs it.
 check-notices:
 	./scripts/check-notices.sh
 

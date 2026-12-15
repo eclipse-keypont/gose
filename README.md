@@ -74,7 +74,7 @@ flowchart TB
 
 ## Known Issues
 
-* Direct encryption with AEAD mechanisms is not completely following [RFC 7516](https://tools.ietf.org/html/rfc7516)
+* Direct encryption with AEAD mechanisms is not completely following [RFC 7516](https://www.rfc-editor.org/rfc/rfc7516.html)
 
 ## Mission
 
@@ -141,10 +141,10 @@ recommends.
 ## Third-party notices
 
 [`NOTICE.md`](./NOTICE.md) lists all third-party dependency licenses and is auto-generated via
-`make notices` (requires [`go-licenses`](https://github.com/google/go-licenses)). That tool cannot
-run on go1.27.4 or later — it treats the standard library's `weak` package as fatal — so `make
-check-notices` verifies the file against the module graph with nothing but the go command, and CI
-runs it.
+`make notices` (requires [`go-licenses`](https://github.com/google/go-licenses)). The released tool (v1.6.0,
+what `@latest` installs) fails when the package graph reaches the standard library's `weak` package
+(google/go-licenses#128), so `make check-notices` verifies the file against the module graph with
+nothing but the go command, and CI runs it.
 
 ## Vulnerability check
 

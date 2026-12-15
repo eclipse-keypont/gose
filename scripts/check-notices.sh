@@ -6,10 +6,10 @@
 # Fails if NOTICE.md no longer describes this module's dependency graph.
 #
 # Why this exists instead of regenerating into a scratch file: NOTICE.md is
-# produced by `make notices`, which drives google/go-licenses, and go-licenses
-# cannot run on go1.27.4 or later — it walks the standard library, and `weak` (a
-# package those toolchains gained) carries no module information, which it treats
-# as fatal:
+# produced by `make notices`, which drives google/go-licenses, and that tool fails
+# in its released form — v1.6.0, which `@latest` resolves to — when the package
+# graph reaches the standard library packages the go1.27 toolchain added: `weak`
+# carries no module information, which it treats as fatal (google/go-licenses#128):
 #
 #   Package weak does not have module info. Non go modules projects are no longer
 #   supported.
@@ -57,8 +57,8 @@ trap 'rm -f "$graph"' EXIT
     awk -v self="$(go list -m -f '{{.Path}}')" '$1 != self' >"$graph"
 
 # First column of every table row, one per line. Extracted once: the tables are
-# column-aligned by scripts/align-md-tables.awk, so a row is "| `path`<padding>|",
-# never "| `path` |", and matching on the padded form would miss every row.
+# column-aligned, so a row is "| `path`<padding>|", never "| `path` |", and
+# matching on the padded form would miss every row.
 rows=$(mktemp)
 trap 'rm -f "$graph" "$rows"' EXIT
 sed -n 's/^| `\([^`]*\)`.*/\1/p' "$NOTICE" >"$rows"

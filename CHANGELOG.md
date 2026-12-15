@@ -20,9 +20,10 @@ All notable changes to gose are documented in this file. For the full commit-lev
   it, and the `NOTICE.md` drift check, on every push. 21 files gained a header, including `.github/`,
   where the templates carry YAML front matter and the header goes below it.
 - `scripts/check-notices.sh` and `make check-notices`: `NOTICE.md` can no longer drift from the
-  module graph. `make notices` still regenerates it, but `go-licenses` cannot run on go1.27.4 or
-  later — it treats the standard library's `weak` package as fatal — so the check uses only the go
-  command and works on the toolchain this repository pins.
+  module graph. `make notices` still regenerates it, but the released `go-licenses` (v1.6.0, what `@latest`
+  installs) fails when the package graph reaches the standard library's `weak` package
+  (google/go-licenses#128), so the check uses only the go command and works on the toolchain this
+  repository pins.
 
 ### Changed
 
@@ -31,6 +32,16 @@ All notable changes to gose are documented in this file. For the full commit-lev
   well. gose spans two eras — work Thales Group wrote before contributing the project to the Eclipse
   Foundation, and work since — and both are real holders. `README.md` gained a Licence section
   stating that (eclipse-keypont/pkcs11-go#80).
+
+### Fixed
+
+- Stale references. The twelve `tools.ietf.org` RFC links name `www.rfc-editor.org`, the host's
+  replacement. `assets/cbom/README.md` linked `./jose/types.go` and `./assets/cbom/algo-list.csv` as
+  if it sat at the repository root, so both resolved to nothing, and its four `xbom-manager` links
+  used the host `wwww.github.com`. `scripts/check-notices.sh` cited a helper script the repository
+  does not contain. The `go-licenses` notes no longer blame go1.27.4: the tool fails in its published
+  form (v1.6.0, which is what `@latest` installs — v2 lives at `/v2`), as google/go-licenses#128
+  reports.
 
 ## v1.0.0 — first stable release: pkcs11-go, crypto11/v2 and a hardened JOSE core
 

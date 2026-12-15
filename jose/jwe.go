@@ -90,7 +90,7 @@ type HeaderRfc7516 struct {
 	JwePerRecipientUnprotectedHeader
 }
 
-// JweRfc7516Compact represents a JWE using the Compact Serialization as defined by https://tools.ietf.org/html/rfc7516.
+// JweRfc7516Compact represents a JWE using the Compact Serialization as defined by https://www.rfc-editor.org/rfc/rfc7516.html.
 type JweRfc7516Compact struct {
 	ProtectedHeader JweProtectedHeader
 	// RawProtectedHeader is BASE64URL(UTF8(JWE Protected Header)) exactly as received.
@@ -104,7 +104,7 @@ type JweRfc7516Compact struct {
 	AuthenticationTag    []byte
 }
 
-// JweRfc7516 represents a JWE using the JSON Serialization as defined by https://tools.ietf.org/html/rfc7516.
+// JweRfc7516 represents a JWE using the JSON Serialization as defined by https://www.rfc-editor.org/rfc/rfc7516.html.
 type JweRfc7516 struct {
 	Header               HeaderRfc7516
 	EncryptedKey         []byte
