@@ -9,41 +9,6 @@ SPDX-License-Identifier: MIT
 All notable changes to gose are documented in this file. For the full commit-level history see
 [GitHub Releases](https://github.com/eclipse-keypont/gose/releases).
 
-## Unreleased
-
-### Added
-
-- **REUSE compliance.** Every file now declares its copyright holder and licence with
-  `SPDX-FileCopyrightText`/`SPDX-License-Identifier` tags; the licence text is in `LICENSES/MIT.txt`,
-  and the files that cannot carry a comment — `go.sum`, `.go-version` and the two CBOM
-  assets — are declared in `REUSE.toml`, as is `go-licenses.tpl`, whose SPDX block is template body
-  emitted into `NOTICE.md` rather than a header of its own. `make reuse` lints it locally and a new
-  REUSE workflow runs it, and the `NOTICE.md` drift check, on every push. 21 files gained a header,
-  including `.github/`, where the templates carry YAML front matter and the header goes below it.
-- `scripts/check-notices.sh` and `make check-notices`: `NOTICE.md` can no longer drift from the
-  module graph. `make notices` still regenerates it, but the released `go-licenses` (v1.6.0, what `@latest`
-  installs) fails when the package graph reaches the standard library's `weak` package
-  (google/go-licenses#128), so the check uses only the go command and works on the toolchain this
-  repository pins.
-
-### Changed
-
-- `LICENSE` gained a second holder line, `Copyright (c) 2026 Contributors to the Eclipse KeyPont
-  project`, and every file that already named Thales Group now carries the Eclipse KeyPont line as
-  well. gose spans two eras — work Thales Group wrote before contributing the project to the Eclipse
-  Foundation, and work since — and both are real holders. `README.md` gained a Licence section
-  stating that (eclipse-keypont/pkcs11-go#80).
-
-### Fixed
-
-- Stale references. The twelve `tools.ietf.org` RFC links name `www.rfc-editor.org`, the host's
-  replacement. `assets/cbom/README.md` linked `./jose/types.go` and `./assets/cbom/algo-list.csv` as
-  if it sat at the repository root, so both resolved to nothing, and its four `xbom-manager` links
-  used the host `wwww.github.com`. `scripts/check-notices.sh` cited a helper script the repository
-  does not contain. The `go-licenses` notes no longer blame go1.27.4: the tool fails in its published
-  form (v1.6.0, which is what `@latest` installs — v2 lives at `/v2`), as google/go-licenses#128
-  reports.
-
 ## v1.0.0 — first stable release: pkcs11-go, crypto11/v2 and a hardened JOSE core
 
 gose has been on `v0.x` since its start, with no stability contract. v1.0.0 is its first stable
@@ -87,9 +52,21 @@ second major version onward).
 
 ### Fixed
 
+- `make check-notices` no longer reports a module resolved at a pseudo-version as stale. `go-licenses`
+  writes such a module's `LICENSE` URL at the commit, not at the pseudo-version, so the version check
+  could never match — and a pseudo-version is exactly the state a dependency sits in between its
+  release pull request and its tag. The check now accepts the 12-hex commit a pseudo-version ends
+  with, which is the commit the URL names.
+- Stale references. The twelve `tools.ietf.org` RFC links name `www.rfc-editor.org`, the host's
+  replacement. `assets/cbom/README.md` linked `./jose/types.go` and `./assets/cbom/algo-list.csv` as
+  if it sat at the repository root, so both resolved to nothing, and its four `xbom-manager` links
+  used the host `wwww.github.com`. `scripts/check-notices.sh` cited a helper script the repository
+  does not contain. The `go-licenses` notes no longer blame go1.27.4: the tool fails in its published
+  form (v1.6.0, which is what `@latest` installs — v2 lives at `/v2`), as google/go-licenses#128
+  reports.
 - The module builds on 32-bit targets (`linux/386`, `linux/arm`). The minimum
   `pkcs11-go` is now
-  [`v1.6.2`](https://github.com/eclipse-keypont/pkcs11-go/releases/tag/v1.6.2).
+  [`v1.6.3`](https://github.com/eclipse-keypont/pkcs11-go/releases/tag/v1.6.3).
   The `v1.4.2` patch in that line fixed four `CK_ULONG`-to-`size_t` conversions in
   the binding's cgo shim that fail to compile under ILP32 only (`pkcs11-go#58`).
   gose has no cgo of its own; it inherited the break through crypto11.
@@ -303,6 +280,18 @@ second major version onward).
 
 ### Added
 
+- **REUSE compliance.** Every file now declares its copyright holder and licence with
+  `SPDX-FileCopyrightText`/`SPDX-License-Identifier` tags; the licence text is in `LICENSES/MIT.txt`,
+  and the files that cannot carry a comment — `go.sum`, `.go-version` and the two CBOM
+  assets — are declared in `REUSE.toml`, as is `go-licenses.tpl`, whose SPDX block is template body
+  emitted into `NOTICE.md` rather than a header of its own. `make reuse` lints it locally and a new
+  REUSE workflow runs it, and the `NOTICE.md` drift check, on every push. 21 files gained a header,
+  including `.github/`, where the templates carry YAML front matter and the header goes below it.
+- `scripts/check-notices.sh` and `make check-notices`: `NOTICE.md` can no longer drift from the
+  module graph. `make notices` still regenerates it, but the released `go-licenses` (v1.6.0, what `@latest`
+  installs) fails when the package graph reaches the standard library's `weak` package
+  (google/go-licenses#128), so the check uses only the go command and works on the toolchain this
+  repository pins.
 - RSA-OAEP support for asymmetric encryption and decryption (SHA-1 and SHA-2 variants).
 - AES-CBC-then-HMAC direct encryption support.
 - A Cryptography Bill of Materials (CBOM) under `assets/cbom/`.
@@ -312,6 +301,26 @@ second major version onward).
 
 ### Changed
 
+- `LICENSE` gained a second holder line, `Copyright (c) 2026 Contributors to the Eclipse KeyPont
+  project`, and every file that already named Thales Group now carries the Eclipse KeyPont line as
+  well. gose spans two eras — work Thales Group wrote before contributing the project to the Eclipse
+  Foundation, and work since — and both are real holders. `README.md` gained a Licence section
+  stating that (eclipse-keypont/pkcs11-go#80).
+- `crypto11/v2` moved to
+  [`v2.0.4`](https://github.com/eclipse-keypont/crypto11/releases/tag/v2.0.4), which raises its own
+  `pkcs11-go` floor to
+  [`v1.6.3`](https://github.com/eclipse-keypont/pkcs11-go/releases/tag/v1.6.3), the version `go.mod`
+  names directly, so one `go get` of gose resolves a single binding. `v1.6.3` fixes the loader
+  reading a function list as a `CK_FUNCTION_LIST_3_2` whenever it reported 3.2 *or later*: a module
+  whose default interface was 3.3 or 4.0 had every call, the common 2.x entry points included, sent
+  through a layout nothing guarantees starts with the 3.2 one. A list is now used as 3.2 only when
+  it reports exactly 3.2, `C_GetInterfaceList` is tried after `C_GetInterface("PKCS 11", {3, 2})` and
+  the default interface, and a module offering only a newer interface reports `SupportsV32() ==
+  false`. No public API changed in either dependency, so gose's own API is untouched. The
+  test-only indirect `github.com/stretchr/objx` moved v0.5.3 → v0.9.0, so every module in `go.mod`
+  is at its newest tag.
+- `NOTICE.md` was regenerated after those bumps. The previous report still named `crypto11/v2
+  v2.0.3` and `pkcs11-go v1.6.2`.
 - The build and test toolchain moved from go1.27.4 to go1.27.5. go1.27.5 is a
   security release that fixes four standard-library vulnerabilities `govulncheck`
   reports on go1.27.4 through gose's reachable code: `GO-2026-7038` (excessive
