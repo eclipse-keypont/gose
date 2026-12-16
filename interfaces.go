@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Thales Group and the gose Contributors
+// SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeyPont project
 // SPDX-License-Identifier: MIT
 
 // Package gose implements JOSE (JWT, JWK, JWS, JWE, JWKS) primitives and helpers for Go.
@@ -127,7 +128,7 @@ type HmacKey interface {
 	Destroy()
 }
 
-// JwtSigner implements generation of signed compact JWTs as defined by https://tools.ietf.org/html/rfc7519.
+// JwtSigner implements generation of signed compact JWTs as defined by https://www.rfc-editor.org/rfc/rfc7519.html.
 type JwtSigner interface {
 	// Issuer returns the identity of the issuing authority
 	Issuer() string
@@ -135,7 +136,7 @@ type JwtSigner interface {
 	Sign(claims *jose.SettableJwtClaims, untyped map[string]interface{}) (string, error)
 }
 
-// JwtVerifier implements verification of signed compact JWTs as defined by https://tools.ietf.org/html/rfc7519.
+// JwtVerifier implements verification of signed compact JWTs as defined by https://www.rfc-editor.org/rfc/rfc7519.html.
 type JwtVerifier interface {
 	// Verify verifies a JWT is a valid jwt where the caller can specify a number of allowable audiences.
 	Verify(jwt string, audience []string) (kid string, claims *jose.JwtClaims, err error)
@@ -154,12 +155,12 @@ type AsymmetricDecryptionKeyStore interface {
 	Get(kid string) (k AsymmetricDecryptionKey, err error)
 }
 
-// JweEncryptor implements encryption of arbitrary plaintext into a compact JWE as defined by https://tools.ietf.org/html/rfc7516.
+// JweEncryptor implements encryption of arbitrary plaintext into a compact JWE as defined by https://www.rfc-editor.org/rfc/rfc7516.html.
 type JweEncryptor interface {
 	Encrypt(plaintext, aad []byte) (string, error)
 }
 
-// JweDecryptor implements decryption and verification of a given ciphertext and aad to a plaintext as defined by https://tools.ietf.org/html/rfc7516.
+// JweDecryptor implements decryption and verification of a given ciphertext and aad to a plaintext as defined by https://www.rfc-editor.org/rfc/rfc7516.html.
 type JweDecryptor interface {
 	Decrypt(jwe string) (plaintext, aad []byte, err error)
 }

@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the gose Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeyPont project
+SPDX-License-Identifier: MIT
+-->
+
 # Cryptography Bill Of Material
 
 This folder contains a sample of Cryptography Bill Of Material (CBOM) file. For now, the CBOM is
@@ -15,9 +21,9 @@ merged with an SBOM and/or with an attestation of provenance.
 
 ## 1. How was the CBOM Generated ?
 
-A list of "Supported Algorithms" is available in the source code at [./jose/types.go](./jose/types.go).
-Then a soon to be released tool called [`xbom-manager`](https://wwww.github.com/ThalesGroup/xbom-manager)
-is used with a JOSE algorithms knowledge base to create a CycloneDX formated Crypto BOM file.
+The list of supported algorithms is in the source code at [`jose/types.go`](../../jose/types.go).
+A CBOM generator is run over it with a JOSE algorithms knowledge base to produce a CycloneDX
+formatted Crypto BOM file.
 
 ```bash
 xbom-manager generate cbom cyclonedx --csvfile algo-list.csv --pretty --spec-version 1.6 > cbom.cyclonedx.json
@@ -26,11 +32,7 @@ xbom-manager generate cbom cyclonedx --csvfile algo-list.csv --pretty --spec-ver
 To know more about the JOSE algorithms knowledge base, refer to the section
 [Crafting the JOSE / JWA CBOM Reference Database](#2-crafting-the-jose--jwa-cbom-reference-database).
 
-> The tool will soon be available here at [`xbom-manager`](https://wwww.github.com/ThalesGroup/xbom-manager). It is still under prototyping right now.
-
 ## 2. Crafting the JOSE / JWA CBOM Reference Database
-
-> Note: this will be thurther explained here: [`xbom-manager`](https://wwww.github.com/ThalesGroup/xbom-manager).
 
 ### 2.1. Acronyms
 
@@ -45,7 +47,7 @@ To know more about the JOSE algorithms knowledge base, refer to the section
 |----------|----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | IANA     | JSON Web Signature and Encryption Algorithms | <https://www.iana.org/assignments/jose/jose.xhtml>                                                                                                              |
 | IETF     | RFC 7518 JSON Web Algorithms (JWA)           | <https://www.rfc-editor.org/rfc/rfc7518>                                                                                                                        |
-| NIST     | NIST Post-Quantum Cryptography               | [Link](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria)) |
+| NIST     | NIST Post-Quantum Cryptography               | [Link](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria)                                  |
 
 As we were looking for metadata that describes JOSE and JWA, we found a nice
 [CSV file](https://www.iana.org/assignments/jose/web-signature-encryption-algorithms.csv)
@@ -71,7 +73,7 @@ information on some parameters such as the `OID` (Object Identifier) and the
 [RFC 7518 JSON Web Algorithms (JWA)](https://www.rfc-editor.org/rfc/rfc7518).
 
 `nistQuantumSecurityLevel` needs to be manually set for each cryptographic
-primitive by following the [NIST PQC guidelines](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-(evaluation-criteria))).
+primitive by following the [NIST PQC guidelines](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria).
 
 ### 2.3. Cross-Reference Information from IANA, RFC7518 and NIST
 
@@ -79,8 +81,9 @@ To get the best data from JOSE / JWA information from IANA, RFC7518 and NIST, we
 decided to cross-reference, or _join_, the different databases to create a
 reference database.
 
-Full JOSE list in a `.csv` format will soon be available at [`xbom-manager`](https://wwww.github.com/ThalesGroup/xbom-manager).
+The full JOSE algorithm list in `.csv` format is maintained outside this repository.
 
-File [`./assets/cbom/algo-list.csv`](./assets/cbom/algo-list.csv) is in fact an extract of the full
-JOSE algorithms knowledge base. But it only contains the algorithms from file
-[./jose/types.go](./jose/types.go).
+File [`./algo-list.csv`](./algo-list.csv) is an extract of the full JOSE algorithms knowledge base;
+it contains only the algorithms from
+[`jose/types.go`](../../jose/types.go).
+

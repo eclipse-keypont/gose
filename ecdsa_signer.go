@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Thales Group and the gose Contributors
+// SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeyPont project
 // SPDX-License-Identifier: MIT
 
 package gose
@@ -56,7 +57,7 @@ func (signer *ECDSASigningKey) Key() crypto.Signer {
 // Sign digest and sign the given data.
 // The output signature is encoded as r || s which is different to the standard go crypto interface specification.
 // The serialization format is chosen instead to match that defined in the JSON Web Signature spec
-// https://tools.ietf.org/html/rfc7515#appendix-A.3.1.
+// https://www.rfc-editor.org/rfc/rfc7515.html#appendix-A.3.1.
 func (signer *ECDSASigningKey) Sign(requested jose.KeyOps, data []byte) (signature []byte, err error) {
 	ops := intersection(validSignerOps, signer.ops)
 	if !isSubset(ops, []jose.KeyOps{requested}) {

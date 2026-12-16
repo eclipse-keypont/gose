@@ -1,7 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Thales Group and the gose Contributors
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeyPont project
 # SPDX-License-Identifier: MIT
 
-.PHONY: all build vet test lint lint-fix gosec govulncheck coverage notices clean version release
+.PHONY: all build vet test lint lint-fix gosec govulncheck coverage notices check-notices reuse clean version release
 
 SRCS := $(wildcard *.go) $(wildcard jose/*.go)
 
@@ -90,6 +91,35 @@ GOSEC ?= gosec
 gosec:
 	$(call require,$(GOSEC),go install github.com/securego/gosec/v2/cmd/gosec@71577268350e1e0f2f1491de1ef53f1227b43c1f)
 	$(GOSEC) ./...
+
+# ── REUSE compliance ─────────────────────────────────────────────────────────
+# Every file declares its copyright holder and SPDX licence under the FSFE REUSE
+# specification v3.3 (https://reuse.software) — the same check as the CI REUSE
+# workflow. The licence text lives in LICENSES/, and the files that cannot carry
+# a comment header (go.sum, .go-version and the two CBOM assets) are
+# declared in REUSE.toml.
+#
+# Install the linter:
+#   pipx install reuse
+REUSE ?= reuse
+
+reuse:
+	$(call require,$(REUSE),pipx install reuse)
+	@cmp -s LICENSE LICENSES/MIT.txt || { \
+	    echo "LICENSES/MIT.txt has drifted from LICENSE."; \
+	    echo "REUSE reads LICENSES/, humans and Debian read LICENSE:"; \
+	    echo "  cp LICENSE LICENSES/MIT.txt"; \
+	    exit 1; \
+	}
+	$(REUSE) lint
+
+# NOTICE.md drift, without go-licenses: the released tool (v1.6.0, what `@latest`
+# installs) fails when the package graph reaches the standard library's `weak`
+# package (google/go-licenses#128), so `make notices` needs a build carrying that
+# fix while this check needs nothing but the go command. The CI REUSE workflow
+# runs it.
+check-notices:
+	./scripts/check-notices.sh
 
 ## Licenses
 # Generated via a temp file: redirecting straight into NOTICE.md truncates it

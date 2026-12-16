@@ -1,7 +1,48 @@
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the gose Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeyPont project
+SPDX-License-Identifier: MIT
+-->
+
 # Changelog
 
 All notable changes to gose are documented in this file. For the full commit-level history see
 [GitHub Releases](https://github.com/eclipse-keypont/gose/releases).
+
+## Unreleased
+
+### Added
+
+- **REUSE compliance.** Every file now declares its copyright holder and licence with
+  `SPDX-FileCopyrightText`/`SPDX-License-Identifier` tags; the licence text is in `LICENSES/MIT.txt`,
+  and the files that cannot carry a comment — `go.sum`, `.go-version` and the two CBOM
+  assets — are declared in `REUSE.toml`, as is `go-licenses.tpl`, whose SPDX block is template body
+  emitted into `NOTICE.md` rather than a header of its own. `make reuse` lints it locally and a new
+  REUSE workflow runs it, and the `NOTICE.md` drift check, on every push. 21 files gained a header,
+  including `.github/`, where the templates carry YAML front matter and the header goes below it.
+- `scripts/check-notices.sh` and `make check-notices`: `NOTICE.md` can no longer drift from the
+  module graph. `make notices` still regenerates it, but the released `go-licenses` (v1.6.0, what `@latest`
+  installs) fails when the package graph reaches the standard library's `weak` package
+  (google/go-licenses#128), so the check uses only the go command and works on the toolchain this
+  repository pins.
+
+### Changed
+
+- `LICENSE` gained a second holder line, `Copyright (c) 2026 Contributors to the Eclipse KeyPont
+  project`, and every file that already named Thales Group now carries the Eclipse KeyPont line as
+  well. gose spans two eras — work Thales Group wrote before contributing the project to the Eclipse
+  Foundation, and work since — and both are real holders. `README.md` gained a Licence section
+  stating that (eclipse-keypont/pkcs11-go#80).
+
+### Fixed
+
+- Stale references. The twelve `tools.ietf.org` RFC links name `www.rfc-editor.org`, the host's
+  replacement. `assets/cbom/README.md` linked `./jose/types.go` and `./assets/cbom/algo-list.csv` as
+  if it sat at the repository root, so both resolved to nothing, and its four `xbom-manager` links
+  used the host `wwww.github.com`. `scripts/check-notices.sh` cited a helper script the repository
+  does not contain. The `go-licenses` notes no longer blame go1.27.4: the tool fails in its published
+  form (v1.6.0, which is what `@latest` installs — v2 lives at `/v2`), as google/go-licenses#128
+  reports.
 
 ## v1.0.0 — first stable release: pkcs11-go, crypto11/v2 and a hardened JOSE core
 

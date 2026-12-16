@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Thales Group and the gose Contributors
+// SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeyPont project
 // SPDX-License-Identifier: MIT
 
 package gose
@@ -13,7 +14,7 @@ import (
 	"github.com/eclipse-keypont/gose/jose"
 )
 
-const minimumRsaKeySize = 2048 // The minimum RSA key size allowable as defined https://tools.ietf.org/html/rfc7518#section-3.5
+const minimumRsaKeySize = 2048 // The minimum RSA key size allowable as defined https://www.rfc-editor.org/rfc/rfc7518.html#section-3.5
 var (
 	rsaSigningAlgs = map[jose.Alg]bool{
 		jose.AlgRS256: true,

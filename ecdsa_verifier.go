@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Thales Group and the gose Contributors
+// SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeyPont project
 // SPDX-License-Identifier: MIT
 
 package gose
@@ -36,7 +37,7 @@ func (verifier *ECVerificationKeyImpl) Algorithm() jose.Alg {
 // Verify signed data matches signature and jwk
 // The input signature is encoded as r || s which is different to the standard go crypto interface specification.
 // The serialization format is chosen instead to match that defined in the JSON Web Signature spec
-// https://tools.ietf.org/html/rfc7515#appendix-A.3.1.
+// https://www.rfc-editor.org/rfc/rfc7515.html#appendix-A.3.1.
 func (verifier *ECVerificationKeyImpl) Verify(operation jose.KeyOps, data []byte, signature []byte) bool {
 	ops := intersection(validVerificationOps, verifier.ops)
 	if !isSubset(ops, []jose.KeyOps{operation}) {

@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the gose Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeyPont project
+SPDX-License-Identifier: MIT
+-->
 
 # GOSE - JOSE and friends for the Go developer
 
@@ -69,7 +74,7 @@ flowchart TB
 
 ## Known Issues
 
-* Direct encryption with AEAD mechanisms is not completely following [RFC 7516](https://tools.ietf.org/html/rfc7516)
+* Direct encryption with AEAD mechanisms is not completely following [RFC 7516](https://www.rfc-editor.org/rfc/rfc7516.html)
 
 ## Mission
 
@@ -120,9 +125,26 @@ On top of that, each release is independently signed and attested:
 [cosign]: https://github.com/sigstore/cosign
 [slsa]: https://slsa.dev
 
+## Licence
+
+MIT — see [`LICENSE`](./LICENSE). Every file declares its copyright holder and licence with
+`SPDX-FileCopyrightText` and `SPDX-License-Identifier` tags under the
+[REUSE specification](https://reuse.software) v3.3; `make reuse` lints that locally, and the REUSE
+workflow runs the same check (plus the `NOTICE.md` drift check) on every push.
+
+A file carries two holder lines where both apply, because gose spans two eras: work Thales Group
+wrote before contributing the project to the Eclipse Foundation, and work since. Both are real.
+`Copyright (c) …` appears only in `LICENSE` and `LICENSES/MIT.txt`, where the MIT text needs it; the
+tags carry the holder alone, as the [REUSE FAQ](https://reuse.software/faq/#standard-copyright)
+recommends.
+
 ## Third-party notices
 
-[`NOTICE.md`](./NOTICE.md) lists all third-party dependency licenses and is auto-generated via `make notices` (requires [`go-licenses`](https://github.com/google/go-licenses)).
+[`NOTICE.md`](./NOTICE.md) lists all third-party dependency licenses and is auto-generated via
+`make notices` (requires [`go-licenses`](https://github.com/google/go-licenses)). The released tool (v1.6.0,
+what `@latest` installs) fails when the package graph reaches the standard library's `weak` package
+(google/go-licenses#128), so `make check-notices` verifies the file against the module graph with
+nothing but the go command, and CI runs it.
 
 ## Vulnerability check
 
