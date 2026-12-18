@@ -10,9 +10,9 @@ This project uses the following third-party Go modules.
 
 | Package | License | License URL |
 |---------|---------|-------------|
-| `github.com/eclipse-keypont/crypto11/v2` | MIT | [Link](https://github.com/eclipse-keypont/crypto11/blob/v2.0.3/LICENSE) |
-| `github.com/eclipse-keypont/crypto11/v2/internal/pool` | Apache-2.0 | [Link](https://github.com/eclipse-keypont/crypto11/blob/v2.0.3/internal/pool/LICENSE) |
-| `github.com/eclipse-keypont/pkcs11-go` | MIT | [Link](https://github.com/eclipse-keypont/pkcs11-go/blob/v1.6.2/LICENSE) |
+| `github.com/eclipse-keypont/crypto11/v2` | MIT | [Link](https://github.com/eclipse-keypont/crypto11/blob/v2.0.4/LICENSE) |
+| `github.com/eclipse-keypont/crypto11/v2/internal/pool` | Apache-2.0 | [Link](https://github.com/eclipse-keypont/crypto11/blob/v2.0.4/internal/pool/LICENSE) |
+| `github.com/eclipse-keypont/pkcs11-go` | MIT | [Link](https://github.com/eclipse-keypont/pkcs11-go/blob/v1.6.3/LICENSE) |
 | `github.com/google/uuid` | BSD-3-Clause | [Link](https://github.com/google/uuid/blob/v1.6.0/LICENSE) |
 
 ## Test-only dependencies
@@ -21,7 +21,7 @@ The following modules are used only by the test suite. They are not compiled int
 
 | Package | License | License URL |
 |---------|---------|-------------|
-| `github.com/stretchr/objx` | MIT | [Link](https://github.com/stretchr/objx/blob/v0.5.3/LICENSE) |
+| `github.com/stretchr/objx` | MIT | [Link](https://github.com/stretchr/objx/blob/v0.9.0/LICENSE) |
 | `github.com/stretchr/testify` | MIT | [Link](https://github.com/stretchr/testify/blob/v1.12.1/LICENSE) |
 | `github.com/stretchr/testify/internal/difflib` | BSD-3-Clause | [Link](https://github.com/stretchr/testify/blob/v1.12.1/internal/difflib/LICENSE) |
 | `github.com/stretchr/testify/internal/spew` | ISC | [Link](https://github.com/stretchr/testify/blob/v1.12.1/internal/spew/LICENSE) |
