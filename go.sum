@@ -1,11 +1,11 @@
-github.com/eclipse-keypont/crypto11/v2 v2.0.3 h1:qebJn0P6ge05rlPtX/vUPyTrkCK/vFErcVr4ICzPMBE=
-github.com/eclipse-keypont/crypto11/v2 v2.0.3/go.mod h1:C9HFgdcyIT78NlXRVqHUcNkXadZvbpH6FF959BUa/ZU=
-github.com/eclipse-keypont/pkcs11-go v1.6.2 h1:hcKZoxBOt81R+bObcp5cC/VJFmkJI8DAFwpyGw6gthc=
-github.com/eclipse-keypont/pkcs11-go v1.6.2/go.mod h1:Uc0UMnnUVnZlO0tdk2vk7z0paM18Q/CTR4DyrLMJg/k=
+github.com/eclipse-keypont/crypto11/v2 v2.0.4 h1:KiGqzM+kyQRUg3AmoJiUrLFp0bzDV4jFLptwUTEEt9A=
+github.com/eclipse-keypont/crypto11/v2 v2.0.4/go.mod h1:jFSnsWcMwahiBGsZ0xujVZpbApCUg1rEElFLmtsOHJg=
+github.com/eclipse-keypont/pkcs11-go v1.6.3 h1:UzxBtEVAPTDhziqdw0R2Mlxr2dWNEaFQXc+Z2e9OFLw=
+github.com/eclipse-keypont/pkcs11-go v1.6.3/go.mod h1:Ry+Yv2W9JoWSALLY8JCqBgUEINlAOUDWOZDZUriMDno=
 github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
 github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
-github.com/stretchr/objx v0.5.3 h1:jmXUvGomnU1o3W/V5h2VEradbpJDwGrzugQQvL0POH4=
-github.com/stretchr/objx v0.5.3/go.mod h1:rDQraq+vQZU7Fde9LOZLr8Tax6zZvy4kuNKF+QYS+U0=
+github.com/stretchr/objx v0.9.0 h1:+EFflNBnOG5nNwSw4GXXVbVnfc0zU09GwtoV+orkgOc=
+github.com/stretchr/objx v0.9.0/go.mod h1:xSzHnPHkdEv7vtgdQej8atlCuU1mdX+ELge8bn0hCsE=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=

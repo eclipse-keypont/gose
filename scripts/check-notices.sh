@@ -96,6 +96,18 @@ while read -r path version; do
         *"$version"*) ;;
         *N/A*) ;;
         *)
+            # A module resolved at a pseudo-version — a commit on a branch, the
+            # state a dependency sits in between its release PR and its tag —
+            # is written by go-licenses as the commit, not the pseudo-version.
+            # A pseudo-version always ends in -<14-digit timestamp>-<12 hex>,
+            # and that commit is the one the URL names, so accept it.
+            short=$(printf '%s\n' "$version" |
+                sed -n 's/.*[0-9]\{14\}-\([0-9a-f]\{12\}\)$/\1/p')
+            if [ -n "$short" ]; then
+                case "$row" in
+                *"$short"*) continue ;;
+                esac
+            fi
             echo "NOTICE.md points $path at a version other than $version: run 'make notices'"
             status=1
             ;;
